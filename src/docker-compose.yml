@@ -43,7 +43,6 @@ services:
       TB_PASS: tenant
       RECALC_SECONDS: "60"
       ENTDECKEN_ALLE: "10"          # Problemerkennung bei jeder 10. Neuberechnung (= alle 10 Minuten)
-      ENTDECKUNG_OHNE: ""           # Demo: z. B. "M3" -> Baum meldet „Fahrer unter 18“ als neue Situation
       STATUS_DATEI: /daten/massnahmen_status.json
     volumes:
       - ./daten:/daten

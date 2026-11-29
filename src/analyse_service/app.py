@@ -157,6 +157,7 @@ def neuberechnen():
 
     wirkung, kosten, umgesetzt = 0.0, 0, 0
     for z, info in status.items():
+        print(f"[DEBUG] z={z}, kontrolle={info.get('kontrolle')}")
         tb.attribute(zellname(z), {"Rolle": "Massnahmen-Hotspot", "Massnahme_umgesetzt": bool(info.get("umgesetzt"))})
         for k in info["kontrolle"]:
             tb.attribute(zellname(k), {"Rolle": "Kontrolle", "Kontrolle_fuer": zellname(z)})
@@ -212,6 +213,14 @@ def periodisch():
         except Exception as e:
             print("Neuberechnung fehlgeschlagen:", e)
 
+@app.get("/status")
+def status():
+    with sperre:
+        info = {k: v for k, v in zustand.items() if k != "entdeckung"}
+        info["zellen"] = len(zellen)                       # Anzahl Zellen mit Unfällen
+        info["unfaelle_12M"] = len(alle)                   # Unfälle im 12-Monats-Fenster
+        info["neue_Situationen"] = [x for x in zustand.get("entdeckung", []) if x.get("status") == "NEU"]
+    return info
 
 @app.on_event("startup")
 def start():

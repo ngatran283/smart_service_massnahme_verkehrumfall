@@ -49,6 +49,7 @@ def main():
             "ts_ms": ts, "Unfall_ID": int(r.Unfall_ID), "Zelle": r.Zelle,
             "latitude": round(r.Lat, 5), "longitude": round(r.Lon, 5),
             "schwer": int(r.schwer), "Schwere": r.Accident_severity,
+            "Stunde": int(r.Stunde),
             "Knoten": r.Types_of_Junction, "Area": r.Area_accident_occured,
             "Licht": r.Light_conditions, "Kollision": r.Type_of_collision,
             "Ursache": r.Cause_of_accident, "Alter": r.Age_band_of_driver,

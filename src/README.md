@@ -46,7 +46,7 @@ docker compose logs -f thingsboard-ce
    - Create alarm: Severity *Major*, Bedingung: Telemetrie `ueberschuss_90T` **größer oder gleich 4**
    - Clear alarm: Bedingung: `ueberschuss_90T` **kleiner als 2**
 
-## 3 Daten einspielen (Vorlauf)
+## 3 Daten einspielen
 
 ```bash
 pip install paho-mqtt pandas
